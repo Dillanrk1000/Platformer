@@ -1,0 +1,331 @@
+import pygame
+import settings
+import platforms
+import starter_levels
+import ice_and_propellers
+import variables
+
+pygame.init()
+
+screen = pygame.display.set_mode((500, 500))
+
+clock = pygame.time.Clock()
+running = True
+
+color = '#0000FF'
+
+version = '1.0.0'
+
+gravity = 0.7
+jump_strength = -17
+
+x_velo = 0
+
+courier = pygame.font.SysFont('Courier', 50)
+courier_large = pygame.font.SysFont('Courier', 40)
+courier_medium = pygame.font.SysFont('Courier', 30)
+courier_small = pygame.font.SysFont('Courier', 25)
+courier_smaller = pygame.font.SysFont('Courier', 20)
+
+display_font = pygame.font.SysFont('Verasans', 70, bold = True)
+
+trail = []
+
+home_open = True
+
+packs_open = False
+pack = None
+pack_names = ['Starter Levels']
+stored_pack = None
+
+def home():
+  home_text = display_font.render('PLATFORMER', True, '#000000')
+  home_text_rect = home_text.get_rect(center = (250, 100))
+  screen.blit(home_text, home_text_rect)
+
+  pygame.draw.rect(screen, ('#0000FF'), (150, 250, 200, 100), border_radius = 10)
+  pygame.draw.polygon(screen, ('#E0E0E0'), ((225, 275), (225, 325), (275, 300)))
+
+  version_text = courier_smaller.render(f'Version: {version}', True, '#000000')
+  version_text_rect = version_text.get_rect(center = (400, 475))
+  screen.blit(version_text, version_text_rect)
+
+def packs():
+  difficulty_text = courier_smaller.render('Difficulty:', True, '#000000')
+  very_easy_text = courier_smaller.render('Very Easy', True, '#3DEB34')
+  easy_text = courier_smaller.render('Easy', True, '#89A203')
+
+  #Pack 1: Starter Levels
+  if 'Starter Levels' in variables.beaten_packs:
+    pygame.draw.rect(screen, ('#008000'), (50, 150, 175, 300), border_radius = 10)
+    
+  pack1_1_text = courier_medium.render('Starter', True, '#000000')
+  pack1_2_text = courier_medium.render('Levels', True, '#000000')
+  pack1_percentage = courier_large.render(f'{round(5 * (platforms.variables.level[0] - 1), 1):1g}%', True, '#000000')
+  pack1_1_text_rect = pack1_1_text.get_rect(center = (137.5, 180))
+  pack1_2_text_rect = pack1_2_text.get_rect(center = (137.5, 210))
+  difficulty_text_rect1_1 = difficulty_text.get_rect(center = (137.5, 270))
+  difficulty_text_rect1_2 = very_easy_text.get_rect(center = (137.5, 300))
+  pack1_percentage_rect = pack1_percentage.get_rect(center = (137.5, 400))
+  screen.blit(pack1_1_text, pack1_1_text_rect)
+  screen.blit(pack1_2_text, pack1_2_text_rect)
+  screen.blit(difficulty_text, difficulty_text_rect1_1)
+  screen.blit(very_easy_text, difficulty_text_rect1_2)
+  screen.blit(pack1_percentage, pack1_percentage_rect)
+
+  #Pack 2: Ice and Propellers
+  if len(variables.beaten_packs) < 1:
+    pygame.draw.rect(screen, ('#D3D3D3'), (275, 150, 175, 300), border_radius = 10)
+    pygame.draw.circle(screen, ('#707070'), (362.5, 200), 25)
+    pygame.draw.circle(screen, ('#D3D3D3'), (362.5, 200), 15)
+    pygame.draw.rect(screen, ('#707070'), (325, 195, 75, 60), border_radius = 5)
+    packs_remaining_2_1_text = courier_smaller.render(f'Beat {1 - len(variables.beaten_packs)} pack', True, '#000000')
+    packs_remaining_2_2_text = courier_smaller.render('to unlock', True, '#000000')
+    packs_remaining_2_1_text_rect = packs_remaining_2_1_text.get_rect(center = (362.5, 370))
+    packs_remaining_2_2_text_rect = packs_remaining_2_2_text.get_rect(center = (362.5, 400))
+    screen.blit(packs_remaining_2_1_text, packs_remaining_2_1_text_rect)
+    screen.blit(packs_remaining_2_2_text, packs_remaining_2_2_text_rect)
+
+  if len(variables.beaten_packs) >= 1:
+    if 'Ice and Propellers' in variables.beaten_packs:
+      pass
+
+    pack2_1_text = courier_small.render('Ice and', True, '#000000')
+    pack2_2_text = courier_small.render('Propellers', True, '#000000')
+    pack2_percentage = courier_large.render(f'{round(10 / 3 * (platforms.variables.level[1] - 1), 1):1g}%', True, '#000000')
+    pack2_1_text_rect = pack2_1_text.get_rect(center = (362.5, 180))
+    pack2_2_text_rect = pack2_2_text.get_rect(center = (362.5, 210))
+    difficulty_text_rect2_1 = difficulty_text.get_rect(center = (362.5, 270))
+    difficulty_text_rect2_2 = easy_text.get_rect(center = (362.5, 300))
+    pack2_percentage_rect = pack2_percentage.get_rect(center = (362.5, 400))
+    screen.blit(pack2_1_text, pack2_1_text_rect)
+    screen.blit(pack2_2_text, pack2_2_text_rect)
+    screen.blit(difficulty_text, difficulty_text_rect2_1)
+    screen.blit(easy_text, difficulty_text_rect2_2)
+    screen.blit(pack2_percentage, pack2_percentage_rect)
+    
+  #outlines
+  pygame.draw.rect(screen, ('#000000'), (50, 150, 175, 300), 10, border_radius = 10)
+  pygame.draw.rect(screen, ('#000000'), (275, 150, 175, 300), 10, border_radius = 10)
+  
+  pygame.draw.rect(screen, ('#FFBA00'), (25, 25, 120, 50), border_radius = 5)
+  home_button = courier_medium.render('Back', True, '#000000')
+  home_button_rect = home_button.get_rect(center = (85, 50))
+  screen.blit(home_button, home_button_rect)
+
+
+def win_screen(beaten_pack):
+  win_screen_text1 = courier_large.render('CONGRATULATIONS ON', True, '#000000')
+  win_screen_text2 = courier_large.render('BEATING THE', True, '#000000')
+  win_screen_text3 = courier_large.render(f'{beaten_pack}!', True, '#000000')
+  win_screen_text_rect1 = win_screen_text1.get_rect(center = (250, 125))
+  win_screen_text_rect2 = win_screen_text2.get_rect(center = (250, 200))
+  win_screen_text_rect3 = win_screen_text3.get_rect(center = (250, 275))
+  screen.blit(win_screen_text1, win_screen_text_rect1)
+  screen.blit(win_screen_text2, win_screen_text_rect2)
+  screen.blit(win_screen_text3, win_screen_text_rect3)
+
+  pygame.draw.rect(screen, ('#FFBA00'), (115, 375, 270, 100), border_radius = 10)
+  continue_text = courier.render('Continue', True, '#000000')
+  continue_text_rect = continue_text.get_rect(center = (250, 425))
+  screen.blit(continue_text, continue_text_rect)
+
+screen.fill('#000000')
+
+while running:
+  for event in pygame.event.get():
+    if event.type == pygame.QUIT:
+      running = False
+    if event.type == pygame.KEYDOWN and variables.jumping == False:
+      if settings.settings_open == False and home_open == False and packs_open == False and variables.win_screen_open == False:
+        if settings.key_type == 'arrow keys' and event.key == pygame.K_UP:
+          variables.y_velo = jump_strength
+          variables.jumping = True
+        if settings.key_type == 'wasd' and event.key == pygame.K_w:
+          variables.y_velo = jump_strength
+          variables.jumping = True
+
+    #mouse presses
+        
+    if event.type == pygame.MOUSEBUTTONDOWN:
+      
+      if event.button == 1:
+  
+        mouse_x, mouse_y = event.pos
+        
+        if settings.settings_open == False and home_open == False and packs_open == False and variables.win_screen_open == False:
+          if mouse_x >= 425 and mouse_x <= 475 and mouse_y >= 25 and mouse_y <= 75:
+            settings.settings_open = True
+            stored_pack = pack
+            pack = None
+          if mouse_x >= 350 and mouse_x <= 400 and mouse_y >= 25 and mouse_y <= 75:
+            pack = None
+            packs_open = True
+
+        if home_open == True:
+          if mouse_x >= 150 and mouse_x <= 350 and mouse_y >= 250 and mouse_y <= 350:
+            home_open = False
+            packs_open = True
+
+        elif packs_open == True:
+          if mouse_x >= 50 and mouse_x <= 225 and mouse_y >= 150 and mouse_y <= 450:
+            if 'Starter Levels' not in variables.beaten_packs:  
+              packs_open = False
+              pack = 1
+          if mouse_x >= 275 and mouse_x <= 450 and mouse_y >= 150 and mouse_y <= 450:
+            if 'Ice and Propellers' not in variables.beaten_packs:
+              packs_open = False
+              pack = 2
+          if mouse_x >= 25 and mouse_x <= 145 and mouse_y >= 25 and mouse_y <= 75:
+            packs_open = False
+            home_open = True
+            
+        elif settings.settings_open == True:
+          
+          if settings.change_character == False and settings.options_open == False:
+            if mouse_x >= 50 and mouse_x <= 450 and mouse_y >= 250 and mouse_y <= 350:
+              settings.change_character = True
+            if mouse_x >= 50 and mouse_x <= 450 and mouse_y >= 125 and mouse_y <= 225:
+              settings.options_open = True
+            if mouse_x >= 100 and mouse_x <= 400 and mouse_y >= 375 and mouse_y <= 475:
+              settings.settings_open = False
+              pack = stored_pack
+              
+          elif settings.change_character == True:
+            for i, hexcode_color, in enumerate(settings.character_colors):
+              if mouse_x >= (100 * i + 25) % 500 and mouse_x <= (100 * i + 75) % 500:
+                if mouse_y >= 25 and mouse_y <= 75 and i < 5:
+                  color = hexcode_color
+                  settings.color_number = i
+                if mouse_y >= 125 and mouse_y <= 175 and i < 10 and i >= 5:
+                  color = hexcode_color
+                  settings.color_number = i
+
+          elif settings.options_open == True:
+            if mouse_x >= 30 and mouse_x <= 240 and mouse_y >= 120 and mouse_y <= 270:
+              settings.key_type = 'arrow keys'
+            if mouse_x >= 260 and mouse_x <= 470 and mouse_y >= 120 and mouse_y <= 270:
+              settings.key_type = 'wasd'
+              
+          if mouse_x >= 100 and mouse_x <= 400 and mouse_y >= 375 and mouse_y <= 475:
+            settings.change_character = False
+            settings.options_open = False
+
+        elif variables.win_screen_open == True:
+          if mouse_x >= 115 and mouse_x <= 385 and mouse_y >= 375 and mouse_y <= 475:
+            variables.win_screen_open = False
+            pack = None
+            packs_open = True
+
+  pygame.draw.rect(screen, ('#FFFFFF'), (0, 0, 500, 500))
+
+  #game logic
+  
+  if settings.settings_open == False and home_open == False and packs_open == False and variables.win_screen_open == False:
+    
+    keys = pygame.key.get_pressed()
+    if settings.key_type == 'arrow keys' and keys[pygame.K_LEFT]:
+      variables.x_pos -= 4
+    if settings.key_type == 'wasd' and keys[pygame.K_a]:
+      variables.x_pos -= 4
+    if settings.key_type == 'arrow keys' and keys[pygame.K_RIGHT]:
+      variables.x_pos += 4
+    if settings.key_type == 'wasd' and keys[pygame.K_d]:
+      variables.x_pos += 4
+    
+    if variables.x_pos < 0:
+      variables.x_pos = 0
+    if variables.x_pos >= 450:
+      variables.x_pos = 25
+      platforms.variables.level[pack - 1] += 1
+
+    #ice platforms
+    
+    if settings.key_type == 'arrow keys':
+      x_velo = max(-10, min(10, x_velo + (keys[pygame.K_RIGHT] - keys[pygame.K_LEFT]) * 0.2) * 0.98)
+    if settings.key_type == 'wasd':
+      x_velo = max(-10, min(10, x_velo + (keys[pygame.K_a] - keys[pygame.K_d]) * 0.2) * 0.98)
+    if variables.on_ice == True:
+      variables.x_pos += x_velo
+      
+    variables.y_velo += gravity
+    variables.y_pos += variables.y_velo
+
+    if color == '#FF0800':
+      jump_strength = -20
+    else:
+      jump_strength = -17
+    
+    if variables.y_pos >= 450:
+      variables.y_velo = 0
+      variables.y_pos = 450
+      variables.jumping = False
+  
+    trail.append((variables.x_pos, variables.y_pos))
+    if len(trail) > 10:
+      trail.pop(0)
+  
+    #trail
+  
+    for i, (tx, ty) in enumerate(trail):
+      progress = (i + 1) / len(trail)
+      whiteness = int(255 * (1 - progress))
+      if color == '#0000FF':
+        pygame.draw.rect(screen, (whiteness, whiteness, 255), (tx, ty, variables.size, variables.size), border_radius = 5)
+      if color == '#FF8000':
+        pygame.draw.rect(screen, (255, int(128 + 127 * whiteness / 255), whiteness), (tx, ty, variables.size, variables.size), border_radius = 5)
+      if color == '#FF0000':
+        pygame.draw.rect(screen, (255, whiteness, whiteness), (tx, ty, variables.size, variables.size), border_radius = 5)
+      if color == '#00FF00':
+        pygame.draw.rect(screen, (whiteness, 255, whiteness), (tx, ty, variables.size, variables.size), border_radius = 5)
+      if color == '#F0E010':
+        pygame.draw.rect(screen, (int(240 + 15 * whiteness / 255), int(224 + 31 * whiteness / 255), int(16 + 239 * whiteness / 255)), (tx, ty, variables.size, variables.size), border_radius = 5)
+      if color == '#FF0800':
+        pygame.draw.rect(screen, (255, int(8 + 247 * whiteness / 255), whiteness), (tx, ty, variables.size, variables.size), border_radius = 5)
+        pygame.draw.rect(screen, (int(124 + 131 * whiteness / 255), int(64 + 191 * whiteness / 255), whiteness), (tx + 20, ty - 25, 10, 25), border_radius = 5)
+        pygame.draw.rect(screen, (int(89 + 166 * whiteness / 255), int(148 + 107 * whiteness / 255), whiteness), (tx + 30, ty - 17.5, 20, 10), border_radius = 5)
+    
+    #game rendering
+    
+    pygame.draw.rect(screen, color, (variables.x_pos, variables.y_pos, variables.size, variables.size), border_radius = 5)
+    
+    if color == '#FF0800':
+      pygame.draw.rect(screen, ('#7C4000'), (variables.x_pos + 20, variables.y_pos - 25, 10, 25), border_radius = 5)
+      pygame.draw.rect(screen, ('#599400'), (variables.x_pos + 30, variables.y_pos - 17.5, 20, 10), border_radius = 5)
+  
+    level_display = courier.render(str(platforms.variables.level[pack - 1]), True, ('#000000'))
+    screen.blit(level_display, (5, 5))
+
+    pygame.draw.rect(screen, ('#FFBA00'), (425, 25, 50, 50), border_radius = 5)
+    settings_emoji = courier.render('⚙️', True, '#000000')
+    settings_emoji_rect = settings_emoji.get_rect(center = (450, 47))
+    screen.blit(settings_emoji, settings_emoji_rect)
+
+    pygame.draw.rect(screen, ('#FFBA00'), (350, 25, 50, 50), border_radius = 5)
+    back_emoji = courier.render('⬅️', True, '#000000')
+    back_emoji_rect = back_emoji.get_rect(center = (375, 50))
+    screen.blit(back_emoji, back_emoji_rect)
+
+  if home_open == True:
+    home()
+
+  if packs_open == True:
+    packs()
+
+  if settings.settings_open == True:
+    settings.settings(screen)
+  
+  if pack == 1:
+    starter_levels.starter_levels(screen)
+  if pack == 2:
+    ice_and_propellers.ice_and_propellers(screen)
+  
+  if variables.win_screen_open == True:
+    win_screen(str(pack_names[pack - 1]).upper())
+
+  #end stuff
+  
+  pygame.display.flip()
+  clock.tick(60)
+
+pygame.quit()
