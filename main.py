@@ -134,6 +134,7 @@ def win_screen(beaten_pack):
 screen.fill('#000000')
 
 async def main():
+  global running, home_open, packs_open, pack, stored_pack, color, x_velo, trail
   while running:
     for event in pygame.event.get():
       if event.type == pygame.QUIT:
