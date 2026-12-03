@@ -2,8 +2,8 @@ import pygame
 
 pygame.init()
 
-#character_colors = ['#0000FF', '#FF8000', '#FF0000', '#00FF00', '#F0E010']
-character_colors = ['#0000FF', '#FF8000', '#FF0000', '#00FF00', '#F0E010', '#FF0800'] #just for testing purposes
+character_colors = ['#0000FF', '#FF8000', '#FF0000', '#00FF00', '#F0E010']
+#character_colors = ['#0000FF', '#FF8000', '#FF0000', '#00FF00', '#F0E010', '#FF0800'] #just for testing purposes
 
 settings_open = False
 change_character = False
