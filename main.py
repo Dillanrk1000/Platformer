@@ -331,4 +331,4 @@ async def main():
     clock.tick(60)
     await asyncio.sleep(0)
 
-asyncio.run(main)()
+asyncio.run(main())
