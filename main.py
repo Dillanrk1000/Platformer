@@ -22,11 +22,11 @@ jump_strength = -17
 
 x_velo = 0
 
-courier = pygame.font.SysFont('Courier', 50)
-courier_large = pygame.font.SysFont('Courier', 40)
-courier_medium = pygame.font.SysFont('Courier', 30)
-courier_small = pygame.font.SysFont('Courier', 25)
-courier_smaller = pygame.font.SysFont('Courier', 20)
+cabin = pygame.font.Font('cabin.ttf', 65)
+cabin_large = pygame.font.Font('cabin.ttf', 45)
+cabin_medium = pygame.font.Font('cabin.ttf', 40)
+cabin_small = pygame.font.Font('cabin.ttf', 33)
+cabin_smaller = pygame.font.Font('cabin.ttf', 30)
 
 display_font = pygame.font.SysFont('Verasans', 70, bold = True)
 
@@ -47,22 +47,22 @@ def home():
   pygame.draw.rect(screen, ('#0000FF'), (150, 250, 200, 100), border_radius = 10)
   pygame.draw.polygon(screen, ('#E0E0E0'), ((225, 275), (225, 325), (275, 300)))
 
-  version_text = courier_smaller.render(f'Version: {version}', True, '#000000')
+  version_text = cabin_smaller.render(f'Version: {version}', True, '#000000')
   version_text_rect = version_text.get_rect(center = (400, 475))
   screen.blit(version_text, version_text_rect)
 
 def packs():
-  difficulty_text = courier_smaller.render('Difficulty:', True, '#000000')
-  very_easy_text = courier_smaller.render('Very Easy', True, '#3DEB34')
-  easy_text = courier_smaller.render('Easy', True, '#89A203')
+  difficulty_text = cabin_smaller.render('Difficulty:', True, '#000000')
+  very_easy_text = cabin_smaller.render('Very Easy', True, '#3DEB34')
+  easy_text = cabin_smaller.render('Easy', True, '#89A203')
 
   #Pack 1: Starter Levels
   if 'Starter Levels' in variables.beaten_packs:
     pygame.draw.rect(screen, ('#008000'), (50, 150, 175, 300), border_radius = 10)
     
-  pack1_1_text = courier_medium.render('Starter', True, '#000000')
-  pack1_2_text = courier_medium.render('Levels', True, '#000000')
-  pack1_percentage = courier_large.render(f'{round(5 * (platforms.variables.level[0] - 1), 1):1g}%', True, '#000000')
+  pack1_1_text = cabin_medium.render('Starter', True, '#000000')
+  pack1_2_text = cabin_medium.render('Levels', True, '#000000')
+  pack1_percentage = cabin_large.render(f'{round(5 * (platforms.variables.level[0] - 1), 1):1g}%', True, '#000000')
   pack1_1_text_rect = pack1_1_text.get_rect(center = (137.5, 180))
   pack1_2_text_rect = pack1_2_text.get_rect(center = (137.5, 210))
   difficulty_text_rect1_1 = difficulty_text.get_rect(center = (137.5, 270))
@@ -80,8 +80,8 @@ def packs():
     pygame.draw.circle(screen, ('#707070'), (362.5, 200), 25)
     pygame.draw.circle(screen, ('#D3D3D3'), (362.5, 200), 15)
     pygame.draw.rect(screen, ('#707070'), (325, 195, 75, 60), border_radius = 5)
-    packs_remaining_2_1_text = courier_smaller.render(f'Beat {1 - len(variables.beaten_packs)} pack', True, '#000000')
-    packs_remaining_2_2_text = courier_smaller.render('to unlock', True, '#000000')
+    packs_remaining_2_1_text = cabin_smaller.render(f'Beat {1 - len(variables.beaten_packs)} pack', True, '#000000')
+    packs_remaining_2_2_text = cabin_smaller.render('to unlock', True, '#000000')
     packs_remaining_2_1_text_rect = packs_remaining_2_1_text.get_rect(center = (362.5, 370))
     packs_remaining_2_2_text_rect = packs_remaining_2_2_text.get_rect(center = (362.5, 400))
     screen.blit(packs_remaining_2_1_text, packs_remaining_2_1_text_rect)
@@ -91,9 +91,9 @@ def packs():
     if 'Ice and Propellers' in variables.beaten_packs:
       pass
 
-    pack2_1_text = courier_small.render('Ice and', True, '#000000')
-    pack2_2_text = courier_small.render('Propellers', True, '#000000')
-    pack2_percentage = courier_large.render(f'{round(10 / 3 * (platforms.variables.level[1] - 1), 1):1g}%', True, '#000000')
+    pack2_1_text = cabin_small.render('Ice and', True, '#000000')
+    pack2_2_text = cabin_small.render('Propellers', True, '#000000')
+    pack2_percentage = cabin_large.render(f'{round(10 / 3 * (platforms.variables.level[1] - 1), 1):1g}%', True, '#000000')
     pack2_1_text_rect = pack2_1_text.get_rect(center = (362.5, 180))
     pack2_2_text_rect = pack2_2_text.get_rect(center = (362.5, 210))
     difficulty_text_rect2_1 = difficulty_text.get_rect(center = (362.5, 270))
@@ -110,15 +110,15 @@ def packs():
   pygame.draw.rect(screen, ('#000000'), (275, 150, 175, 300), 10, border_radius = 10)
   
   pygame.draw.rect(screen, ('#FFBA00'), (25, 25, 120, 50), border_radius = 5)
-  home_button = courier_medium.render('Back', True, '#000000')
+  home_button = cabin_medium.render('Back', True, '#000000')
   home_button_rect = home_button.get_rect(center = (85, 50))
   screen.blit(home_button, home_button_rect)
 
 
 def win_screen(beaten_pack):
-  win_screen_text1 = courier_large.render('CONGRATULATIONS ON', True, '#000000')
-  win_screen_text2 = courier_large.render('BEATING THE', True, '#000000')
-  win_screen_text3 = courier_large.render(f'{beaten_pack}!', True, '#000000')
+  win_screen_text1 = cabin_large.render('CONGRATULATIONS ON', True, '#000000')
+  win_screen_text2 = cabin_large.render('BEATING THE', True, '#000000')
+  win_screen_text3 = cabin_large.render(f'{beaten_pack}!', True, '#000000')
   win_screen_text_rect1 = win_screen_text1.get_rect(center = (250, 125))
   win_screen_text_rect2 = win_screen_text2.get_rect(center = (250, 200))
   win_screen_text_rect3 = win_screen_text3.get_rect(center = (250, 275))
@@ -127,7 +127,7 @@ def win_screen(beaten_pack):
   screen.blit(win_screen_text3, win_screen_text_rect3)
 
   pygame.draw.rect(screen, ('#FFBA00'), (115, 375, 270, 100), border_radius = 10)
-  continue_text = courier.render('Continue', True, '#000000')
+  continue_text = cabin.render('Continue', True, '#000000')
   continue_text_rect = continue_text.get_rect(center = (250, 425))
   screen.blit(continue_text, continue_text_rect)
 
@@ -296,18 +296,20 @@ async def main():
         pygame.draw.rect(screen, ('#7C4000'), (variables.x_pos + 20, variables.y_pos - 25, 10, 25), border_radius = 5)
         pygame.draw.rect(screen, ('#599400'), (variables.x_pos + 30, variables.y_pos - 17.5, 20, 10), border_radius = 5)
     
-      level_display = courier.render(str(platforms.variables.level[pack - 1]), True, ('#000000'))
+      level_display = cabin.render(str(platforms.variables.level[pack - 1]), True, ('#000000'))
       screen.blit(level_display, (5, 5))
   
       pygame.draw.rect(screen, ('#FFBA00'), (425, 25, 50, 50), border_radius = 5)
-      settings_emoji = courier.render('⚙️', True, '#000000')
-      settings_emoji_rect = settings_emoji.get_rect(center = (450, 47))
-      screen.blit(settings_emoji, settings_emoji_rect)
-  
+      pygame.draw.rect(screen, ('#000000'), (447.5, 32.5, 7, 35))
+      pygame.draw.rect(screen, ('#000000'), (432.5, 47.5, 35, 7))
+      pygame.draw.polygon(screen, ('#000000'), ((435, 40), (440, 35), (465, 60), (460, 65)))
+      pygame.draw.polygon(screen, ('#000000'), ((465, 40), (460, 35), (435, 60), (440, 65)))
+      pygame.draw.circle(screen, ('#000000'), (450, 50), 12)
+      pygame.draw.circle(screen, ('#FFBA00'), (450, 50), 6)
+      
       pygame.draw.rect(screen, ('#FFBA00'), (350, 25, 50, 50), border_radius = 5)
-      back_emoji = courier.render('⬅️', True, '#000000')
-      back_emoji_rect = back_emoji.get_rect(center = (375, 50))
-      screen.blit(back_emoji, back_emoji_rect)
+      pygame.draw.rect(screen, ('#000000'), (370, 45, 20, 10))
+      pygame.draw.polygon(screen, ('#000000'), ((360, 50), (370, 40), (370, 60)))
   
     if home_open == True:
       home()
