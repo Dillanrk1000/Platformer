@@ -36,7 +36,6 @@ home_open = True
 
 packs_open = False
 pack = None
-pack_names = ['Starter Levels']
 stored_pack = None
 
 def home():
@@ -176,7 +175,7 @@ async def main():
                 packs_open = False
                 pack = 1
             if mouse_x >= 275 and mouse_x <= 450 and mouse_y >= 150 and mouse_y <= 450:
-              if 'Ice and Propellers' not in variables.beaten_packs:
+              if 'Ice and Propellers' not in variables.beaten_packs and len(variables.beaten_packs) >= 1:
                 packs_open = False
                 pack = 2
             if mouse_x >= 25 and mouse_x <= 145 and mouse_y >= 25 and mouse_y <= 75:
@@ -240,6 +239,7 @@ async def main():
         variables.x_pos = 0
       if variables.x_pos >= 450:
         variables.x_pos = 25
+        variables.y_pos = 450
         platforms.variables.level[pack - 1] += 1
   
       #ice platforms
@@ -253,6 +253,9 @@ async def main():
         
       variables.y_velo += gravity
       variables.y_pos += variables.y_velo
+
+      
+      #more game logic
   
       if color == '#FF0800':
         jump_strength = -20
@@ -263,6 +266,9 @@ async def main():
         variables.y_velo = 0
         variables.y_pos = 450
         variables.jumping = False
+
+      if variables.y_velo > 0:
+        variables.jumping = True
     
       trail.append((variables.x_pos, variables.y_pos))
       if len(trail) > 10:
