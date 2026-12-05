@@ -19,9 +19,21 @@ def ice_and_propellers(screen):
 
   if variables.level[1] == 2:
     platforms.ice_platform(screen, 150, 450, 100, 50)
-    platforms.ice_platform(screen, 250, 450, 100, 50)
-    level_2_text = cabin_medium.render("Don't slide into death platforms.", True, '#000000')
+    platforms.death_platform(screen, 250, 450, 100, 50)
+    level_2_text = cabin_medium.render("Don't slide into death.", True, '#000000')
     text_rect_2 = level_2_text.get_rect(center = (250, 250))
     screen.blit(level_2_text, text_rect_2)
+
+  if variables.level[1] == 3:
+    if variables.x_pos <= 225:
+      platforms.ice_platform(screen, 300, 450, 100, 50)
+      platforms.ice_platform(screen, 100, 450, 100, 50)
+    if variables.x_pos >= 225:
+      platforms.ice_platform(screen, 100, 450, 100, 50)
+      platforms.ice_platform(screen, 300, 450, 100, 50)
+    platforms.death_platform(screen, 200, 440, 100, 60)
+    level_3_text = cabin_small.render('From one side to the other.', True, '#000000')
+    text_rect_3 = level_3_text.get_rect(center = (250, 250))
+    screen.blit(level_3_text, text_rect_3)
 
   platforms.platform(screen, 0, -50, 500, 50, True) #ceiling
