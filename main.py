@@ -36,6 +36,7 @@ home_open = True
 
 packs_open = False
 pack = None
+pack_names = ['Starter Levels', 'Ice and Propellers']
 stored_pack = None
 
 def home():
@@ -115,6 +116,8 @@ def packs():
 
 
 def win_screen(beaten_pack):
+  if 'Starter Levels' not in variables.beaten_packs:
+    variables.beaten_packs.append(pack_names[pack - 1])
   win_screen_text1 = cabin_large.render('CONGRATULATIONS ON', True, '#000000')
   win_screen_text2 = cabin_large.render('BEATING THE', True, '#000000')
   win_screen_text3 = cabin_large.render(f'{beaten_pack}!', True, '#000000')
