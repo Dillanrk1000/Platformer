@@ -176,7 +176,7 @@ def starter_levels(screen):
     platforms.platform(screen, 350, 375, 50, 15)
     platforms.platform(screen, 400, 200, 15, 300)
     platforms.death_platform(screen, 125, 425, 15, 75)
-    platforms.death_platform(screen, 225, 400, 15, 100)
+    platforms.death_platform(screen, 225, 425, 15, 75)
     platforms.death_platform(screen, 175, 185, 70, 15)
     level_20_text = cabin_small.render('The final level.', True, '#000000')
     text_rect_20 = level_20_text.get_rect(center = (250, 250))
@@ -184,7 +184,5 @@ def starter_levels(screen):
 
   if variables.level[0] == 21:
     variables.win_screen_open = True
-    if 'Starter Levels' not in variables.beaten_packs:
-      variables.beaten_packs.append('Starter Levels')
 
   platforms.platform(screen, 0, -50, 500, 50, True) #ceiling
