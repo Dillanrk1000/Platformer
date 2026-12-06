@@ -35,7 +35,7 @@ def ice_and_propellers(screen):
   if variables.level[1] == 4:
     platforms.ice_platform(screen, 150, 450, 200, 50)
     platforms.death_platform(screen, 300, 300, 50, 150)
-    level_4_text = cabin_medium.render('', True, '#000000')
+    level_4_text = cabin_medium.render('Slide carefully.', True, '#000000')
     text_rect_4 = level_4_text.get_rect(center = (250, 250))
     screen.blit(level_4_text, text_rect_4)
 
