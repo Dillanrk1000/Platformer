@@ -257,8 +257,9 @@ async def main():
       variables.y_velo += gravity
       variables.y_pos += variables.y_velo
 
-      
       #more game logic
+
+      variables.on_ice = False
   
       if color == '#FF0800':
         jump_strength = -20
