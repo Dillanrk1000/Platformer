@@ -39,4 +39,11 @@ def ice_and_propellers(screen):
     text_rect_4 = level_4_text.get_rect(center = (250, 250))
     screen.blit(level_4_text, text_rect_4)
 
+  if variables.level[1] == 5:
+    platforms.ice_platform(screen, 200, 325, 100, 175)
+    platforms.death_platform(screen, 250, 275, 50, 50)
+    level_5_text = cabin_medium.render('Small landing space.', True, '#000000')
+    text_rect_5 = level_5_text.get_rect(center = (250, 225))
+    screen.blit(level_5_text, text_rect_5)
+
   platforms.platform(screen, 0, -50, 500, 50, True) #ceiling
