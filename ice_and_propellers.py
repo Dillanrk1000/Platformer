@@ -54,4 +54,14 @@ def ice_and_propellers(screen):
     text_rect_6 = level_6_text.get_rect(center = (250, 250))
     screen.blit(level_6_text, text_rect_6)
 
+  if variables.level[1] == 7:
+    platforms.platform(screen, 100, 150, 50, 200)
+    platforms.ice_platform(screen, 100, 450, 300, 50)
+    platforms.ice_platform(screen, 150, 300, 185, 25)
+    platforms.death_platform(screen, 400, 250, 50, 250)
+    platforms.death_platform(screen, 150, 325, 185, 25)
+    level_7_text = cabin_medium.render('Time it right.', True, '#000000')
+    text_rect_7 = level_7_text.get_rect(center = (275, 250))
+    screen.blit(level_7_text, text_rect_7)
+
   platforms.platform(screen, 0, -50, 500, 50, True) #ceiling
