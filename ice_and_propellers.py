@@ -46,4 +46,12 @@ def ice_and_propellers(screen):
     text_rect_5 = level_5_text.get_rect(center = (250, 225))
     screen.blit(level_5_text, text_rect_5)
 
+  if variables.level[1] == 6:
+    platforms.ice_platform(screen, 100, 450, 300, 50)
+    platforms.death_platform(screen, 175, 300, 25, 150)
+    platforms.death_platform(screen, 300, 300, 25, 150)
+    level_6_text = cabin_medium.render('Slippery jumps.', True, '#000000')
+    text_rect_6 = level_6_text.get_rect(center = (250, 250))
+    screen.blit(level_6_text, text_rect_6)
+
   platforms.platform(screen, 0, -50, 500, 50, True) #ceiling
