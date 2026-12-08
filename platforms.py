@@ -40,8 +40,6 @@ def ice_platform(screen, x, y, w, h):
 
   if variables.x_pos + variables.size > x and variables.x_pos < x + w and abs((variables.y_pos + variables.size) - y) <= 5:
     variables.on_ice = True
-  else:
-    variables.on_ice = False
 
   if variables.x_pos + variables.size > x and variables.x_pos < x + w and variables.y_pos + variables.size > y and variables.y_pos < y + h:
     smallest_overlap = min(variables.x_pos + variables.size - x, x + w - variables.x_pos, variables.y_pos + variables.size - y, y + h - variables.y_pos)
