@@ -297,6 +297,9 @@ async def main():
           pygame.draw.rect(screen, (255, int(8 + 247 * whiteness / 255), whiteness), (tx, ty, variables.size, variables.size), border_radius = 5)
           pygame.draw.rect(screen, (int(124 + 131 * whiteness / 255), int(64 + 191 * whiteness / 255), whiteness), (tx + 20, ty - 25, 10, 25), border_radius = 5)
           pygame.draw.rect(screen, (int(89 + 166 * whiteness / 255), int(148 + 107 * whiteness / 255), whiteness), (tx + 30, ty - 17.5, 20, 10), border_radius = 5)
+        if color == '#1C09EB':
+          pygame.draw.rect(screen, (int(28 + 227 * whiteness / 255), int(9 + 246 * whiteness / 255), int(235 + 20 * whiteness / 255)), (tx, ty, variables.size, variables.size), border_radius = 5)
+          pygame.draw.rect(screen, ('#FFFFFF'), (tx + 12.5, ty + 12.5, 25, 25), border_radius = 5)
       
       #game rendering
       
@@ -305,6 +308,8 @@ async def main():
       if color == '#FF0800':
         pygame.draw.rect(screen, ('#7C4000'), (variables.x_pos + 20, variables.y_pos - 25, 10, 25), border_radius = 5)
         pygame.draw.rect(screen, ('#599400'), (variables.x_pos + 30, variables.y_pos - 17.5, 20, 10), border_radius = 5)
+      if color == '#1C09EB':
+        pygame.draw.rect(screen, ('#FFFFFF'), (variables.x_pos + 12.5, variables.y_pos + 12.5, 25, 25), border_radius = 5)
     
       level_display = cabin.render(str(platforms.variables.level[pack - 1]), True, ('#000000'))
       screen.blit(level_display, (5, 5))
