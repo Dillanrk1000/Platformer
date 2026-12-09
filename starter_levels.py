@@ -185,4 +185,7 @@ def starter_levels(screen):
   if variables.level[0] == 21:
     variables.win_screen_open = True
 
+    if '#1C09EB' not in settings.character_colors:
+      settings.character_colors.append('#1C09EB')
+
   platforms.platform(screen, 0, -50, 500, 50, True) #ceiling
