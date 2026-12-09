@@ -64,4 +64,13 @@ def ice_and_propellers(screen):
     text_rect_7 = level_7_text.get_rect(center = (275, 250))
     screen.blit(level_7_text, text_rect_7)
 
+  if variables.level[1] == 8:
+    platforms.ice_platform(screen, 150, 400, 100, 50)
+    platforms.ice_platform(screen, 200, 250, 100, 50)
+    platforms.ice_platform(screen, 250, 100, 100, 50)
+    platforms.death_platform(screen, 350, 250, 50, 250)
+    level_8_text = cabin_medium.render('Staircase.', True, '#000000')
+    text_rect_8 = level_8_text.get_rect(center = (250, 325))
+    screen.blit(level_8_text, text_rect_8)
+
   platforms.platform(screen, 0, -50, 500, 50, True) #ceiling
