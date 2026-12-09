@@ -2,8 +2,8 @@ import pygame
 
 pygame.init()
 
-#character_colors = ['#0000FF', '#FF8000', '#FF0000', '#00FF00', '#F0E010']
-character_colors = ['#0000FF', '#FF8000', '#FF0000', '#00FF00', '#F0E010', '#FF0800'] #just for testing purposes
+character_colors = ['#0000FF', '#FF8000', '#FF0000', '#00FF00', '#F0E010']
+#character_colors = ['#0000FF', '#FF8000', '#FF0000', '#00FF00', '#F0E010', '#FF0800', '#1C09EB'] #just for testing purposes
 
 settings_open = False
 change_character = False
@@ -45,6 +45,7 @@ def settings(screen):
     pygame.draw.rect(screen, ('#FF0000'), (225, 25, 50, 50), border_radius = 5)
     pygame.draw.rect(screen, ('#00FF00'), (325, 25, 50, 50), border_radius = 5)
     pygame.draw.rect(screen, ('#F0E010'), (425, 25, 50, 50), border_radius = 5)
+    
     if '#FF0800' in character_colors:
       pygame.draw.rect(screen, ('#FF0800'), (25, 125, 50, 50), border_radius = 5)
       pygame.draw.rect(screen, ('#7C4000'), (45, 100, 10, 25), border_radius = 5)
@@ -52,6 +53,9 @@ def settings(screen):
       apple_text = cabin_smallest.render('Jump higher', True, '#000000')
       apple_text_rect = apple_text.get_rect(center = (50, 195))
       screen.blit(apple_text, apple_text_rect)
+    if '#1C09EB' in character_colors:
+      pygame.draw.rect(screen, ('#1C09EB'), (125, 125, 50, 50), border_radius = 5)
+      pygame.draw.rect(screen, ('#FFFFFF'), (137.5, 137.5, 25, 25), border_radius = 5)
 
     for i in range(len(character_colors) + 1):
       if i <= 5:
@@ -60,6 +64,9 @@ def settings(screen):
       elif i == 6:
         if i - 1 == color_number:
           pygame.draw.rect(screen, ('#FFBA00'), ((100 * i - 85) % 500, 90, 70, 95), 5, border_radius = 5)
+      elif i <= 10:
+        if i - 1 == color_number:
+          pygame.draw.rect(screen, ('#FFBA00'), ((100 * i - 85) % 500, 115, 70, 70), 5, border_radius = 5)
 
     pygame.draw.rect(screen, ('#FFBA00'), (100, 375, 300, 100), border_radius = 10)
     screen.blit(back_button_text, back_button_text_rect)
