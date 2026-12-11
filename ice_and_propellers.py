@@ -73,4 +73,20 @@ def ice_and_propellers(screen):
     text_rect_8 = level_8_text.get_rect(center = (250, 325))
     screen.blit(level_8_text, text_rect_8)
 
+  if variables.level[1] == 9:
+    platforms.ice_platform(screen, 245, 450, 10, 50)
+    platforms.death_platform(screen, 150, 460, 95, 40)
+    platforms.death_platform(screen, 255, 460, 95, 40)
+    level_9_text = cabin_medium.render('Small but slippery.', True, '#000000')
+    text_rect_9 = level_9_text.get_rect(center = (250, 250))
+    screen.blit(level_9_text, text_rect_9)
+
+  if variables.level[1] == 10:
+    platforms.ice_platform(screen, 212.5, 490, 75, 10)
+    platforms.death_platform(screen, 150, 450, 62.5, 50)
+    platforms.death_platform(screen, 287.5, 450, 62.5, 50)
+    level_10_text = cabin_medium.render('The ice hole.', True, '#000000')
+    text_rect_10 = level_10_text.get_rect(center = (250, 250))
+    screen.blit(level_10_text, text_rect_10)
+
   platforms.platform(screen, 0, -50, 500, 50, True) #ceiling
