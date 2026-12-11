@@ -15,7 +15,7 @@ running = True
 
 color = '#0000FF'
 
-version = '1.0.1'
+version = '1.0.2'
 
 gravity = 0.7
 jump_strength = -17
