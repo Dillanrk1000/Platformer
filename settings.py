@@ -10,7 +10,7 @@ change_character = False
 options_open = False
 
 color_number = 0
-key_type = 'arrow keys'
+key_type = 'touchscreen'
 
 cabin = pygame.font.Font('cabin.ttf', 65)
 cabin_large = pygame.font.Font('cabin.ttf', 45)
