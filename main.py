@@ -34,6 +34,9 @@ trail = []
 
 home_open = True
 
+first_time = True
+setup_controls_open = False
+
 packs_open = False
 pack = None
 pack_names = ['Starter Levels', 'Ice and Propellers']
@@ -118,6 +121,24 @@ def packs():
   home_button_rect = home_button.get_rect(center = (85, 50))
   screen.blit(home_button, home_button_rect)
 
+def setup_controls():
+  #mobile
+  pygame.draw.rect(screen, ('#000000'), (50, 150, 175, 200), 10, border_radius = 5)
+  pygame.draw.rect(screen, ('#000000'), (100, 180, 75, 140), border_radius = 5)
+  pygame.draw.rect(screen, ('#FFFFFF'), (105, 217.5, 65, 65))
+  pygame.draw.rect(screen, ('#0000FF'), (120, 272.5, 10, 10), border_radius = 2)
+  mobile_text = cabin_medium.render('MOBILE', True, '#000000')
+  mobile_text_rect = mobile_text.get_rect(center = (137.5, 100))
+  screen.blit(mobile_text, mobile_text_rect)
+  #keyboard
+  pygame.draw.rect(screen, ('#000000'), (275, 150, 175, 200), 10, border_radius = 5)
+  pygame.draw.rect(screen, ('#000000'), (300, 200, 125, 75), 10, border_radius = 5)
+  pygame.draw.rect(screen, ('#202020'), (300, 275, 125, 50), border_radius = 5)
+  pygame.draw.rect(screen, ('#000000'), (300, 275, 125, 50), 5, border_radius = 5)
+  pygame.draw.rect(screen, ('#0000FF'), (330, 255, 10, 10), border_radius = 2)
+  keyboard_text = cabin_medium.render('KEYBOARD', True, '#000000')
+  keyboard_text_rect = keyboard_text.get_rect(center = (362.5, 100))
+  screen.blit(keyboard_text, keyboard_text_rect)
 
 def win_screen(beaten_pack):
   if 'Starter Levels' not in variables.beaten_packs:
@@ -140,7 +161,7 @@ def win_screen(beaten_pack):
 screen.fill('#000000')
 
 async def main():
-  global running, home_open, packs_open, pack, stored_pack, color, x_velo, trail
+  global running, home_open, packs_open, pack, stored_pack, color, x_velo, trail, first_time, setup_controls_open
   while running:
     for event in pygame.event.get():
       if event.type == pygame.QUIT:
@@ -159,6 +180,11 @@ async def main():
       if event.type == pygame.FINGERDOWN:
         if pack is not None and settings.key_type == 'touchscreen':
           current_fingers[event.finger_id] = (event.x * 500, event.y * 500)
+          jump_touch_x = event.x
+          jump_touch_y = event.y
+          if pow(pow(jump_touch_x - 400, 2) + pow(jump_touch_y - 387.5, 2), 0.5) <= 35:
+            variables.y_velo = jump_strength
+            variables.jumping = True
             
       elif event.type == pygame.FINGERMOTION:
         if pack is not None and settings.key_type == 'touchscreen':
@@ -172,6 +198,10 @@ async def main():
       elif event.type == pygame.MOUSEBUTTONDOWN:
         if pack is not None and settings.key_type == 'touchscreen' and event.button == 1:
           touch_x, touch_y = event.pos
+          jump_touch_x, jump_touch_y = event.pos
+          if pow(pow(jump_touch_x - 400, 2) + pow(jump_touch_y - 387.5, 2), 0.5) <= 35:
+            variables.y_velo = jump_strength
+            variables.jumping = True
           
           if touch_x >= 25 and touch_x <= 112.5 and touch_y >= 350 and touch_y <= 425:
             touchscreen_down[0] = True
@@ -201,8 +231,12 @@ async def main():
   
           if home_open == True:
             if mouse_x >= 150 and mouse_x <= 350 and mouse_y >= 250 and mouse_y <= 350:
-              home_open = False
-              packs_open = True
+              if first_time == False:
+                home_open = False
+                packs_open = True
+              elif first_time == True:
+                setup_controls_open = True
+                home_open = False
   
           elif packs_open == True:
             if mouse_x >= 50 and mouse_x <= 225 and mouse_y >= 150 and mouse_y <= 450:
@@ -247,7 +281,19 @@ async def main():
             if mouse_x >= 100 and mouse_x <= 400 and mouse_y >= 375 and mouse_y <= 475:
               settings.change_character = False
               settings.options_open = False
-  
+
+          elif setup_controls_open == True:
+            if mouse_x >= 50 and mouse_x <= 225 and mouse_y >= 150 and mouse_y <= 350:
+              settings.key_type = 'touchscreen'
+              setup_controls_open = False
+              packs_open = True
+              first_time = False
+            if mouse_x >= 275 and mouse_x <= 450 and mouse_y >= 150 and mouse_y <= 350:
+              settings.key_type = 'arrow keys'
+              setup_controls_open = False
+              packs_open = True
+              first_time = False
+          
           elif variables.win_screen_open == True:
             if mouse_x >= 115 and mouse_x <= 385 and mouse_y >= 375 and mouse_y <= 475:
               variables.win_screen_open = False
@@ -273,7 +319,7 @@ async def main():
   
     #game logic
     
-    if settings.settings_open == False and home_open == False and packs_open == False and variables.win_screen_open == False:
+    if settings.settings_open == False and home_open == False and packs_open == False and variables.win_screen_open == False and setup_controls_open == False:
       
       keys = pygame.key.get_pressed()
       
@@ -362,14 +408,16 @@ async def main():
         pygame.draw.rect(screen, ('#599400'), (variables.x_pos + 30, variables.y_pos - 17.5, 20, 10), border_radius = 5)
       if color == '#1C09EB':
         pygame.draw.rect(screen, ('#FFFFFF'), (variables.x_pos + 12.5, variables.y_pos + 12.5, 25, 25), border_radius = 5)
-    
+
       level_display = cabin.render(str(platforms.variables.level[pack - 1]), True, ('#000000'))
       screen.blit(level_display, (5, 5))
 
-      pygame.draw.rect(touchscreen_arrows_surface, ('#F0F0F0B0'), (0, 0, 87.5, 75), border_radius = 5)
-      pygame.draw.rect(touchscreen_arrows_surface, ('#F0F0F0B0'), (112.5, 0, 87.5, 75), border_radius = 5)
-      pygame.draw.rect(touchscreen_arrows_surface, ('#C0C0C0B0'), (0, 0, 87.5, 75), 5, border_radius = 5)
-      pygame.draw.rect(touchscreen_arrows_surface, ('#C0C0C0B0'), (112.5, 0, 87.5, 75), 5, border_radius = 5)
+      pygame.draw.rect(touchscreen_arrows_surface, ('#F8F8F8D0'), (0, 0, 87.5, 75), border_radius = 5)
+      pygame.draw.rect(touchscreen_arrows_surface, ('#F8F8F8D0'), (112.5, 0, 87.5, 75), border_radius = 5)
+      pygame.draw.rect(touchscreen_arrows_surface, ('#C0C0C0D0'), (0, 0, 87.5, 75), 5, border_radius = 5)
+      pygame.draw.rect(touchscreen_arrows_surface, ('#C0C0C0D0'), (112.5, 0, 87.5, 75), 5, border_radius = 5)
+      pygame.draw.circle(touchscreen_arrows_surface, ('#F8F8F8D0'), (375, 37.5), 35)
+      pygame.draw.circle(touchscreen_arrows_surface, ('#C0C0C0D0'), (375, 37.5), 35, width = 5)
       if settings.key_type == 'touchscreen':
         screen.blit(touchscreen_arrows_surface, (25, 350))
   
@@ -393,6 +441,9 @@ async def main():
   
     if settings.settings_open == True:
       settings.settings(screen)
+
+    if setup_controls_open == True:
+      setup_controls()
     
     if pack == 1:
       starter_levels.starter_levels(screen)
