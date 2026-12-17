@@ -182,24 +182,24 @@ async def main():
           current_fingers[event.finger_id] = (event.x * 500, event.y * 500)
           jump_touch_x = event.x
           jump_touch_y = event.y
-          if pow(pow(jump_touch_x - 400, 2) + pow(jump_touch_y - 387.5, 2), 0.5) <= 35:
+          if pow(pow(jump_touch_x - 400, 2) + pow(jump_touch_y - 387.5, 2), 0.5) <= 35 and variables.jumping == False:
             variables.y_velo = jump_strength
             variables.jumping = True
             
-      elif event.type == pygame.FINGERMOTION:
+      if event.type == pygame.FINGERMOTION:
         if pack is not None and settings.key_type == 'touchscreen':
           if event.finger_id in current_fingers:
             current_fingers[event.finger_id] = (event.x * 500, event.y * 500)
             
-      elif event.type == pygame.FINGERUP:
+      if event.type == pygame.FINGERUP:
         if pack is not None:
           current_fingers.pop(event.finger_id, None)
 
-      elif event.type == pygame.MOUSEBUTTONDOWN:
+      if event.type == pygame.MOUSEBUTTONDOWN:
         if pack is not None and settings.key_type == 'touchscreen' and event.button == 1:
           touch_x, touch_y = event.pos
           jump_touch_x, jump_touch_y = event.pos
-          if pow(pow(jump_touch_x - 400, 2) + pow(jump_touch_y - 387.5, 2), 0.5) <= 35:
+          if pow(pow(jump_touch_x - 400, 2) + pow(jump_touch_y - 387.5, 2), 0.5) <= 35 and variables.jumping == False:
             variables.y_velo = jump_strength
             variables.jumping = True
           
@@ -208,7 +208,7 @@ async def main():
           if touch_x >= 137.5 and touch_x <= 225 and touch_y >= 350 and touch_y <= 425:
             touchscreen_down[1] = True
 
-      elif event.type == pygame.MOUSEBUTTONUP:
+      if event.type == pygame.MOUSEBUTTONUP:
         if pack is not None and settings.key_type == 'touchscreen' and event.button == 1:
           touchscreen_down = [False, False]
   
